@@ -1,0 +1,15 @@
+# Supplied-data detector tools
+
+`tools/model_pipeline.mjs` operates on explicitly supplied data and models. It has no bundled weights or BSS training corpus. Run `node tools/model_pipeline.mjs --help` from this directory. No Python runtime is used.
+
+Dataset validation and annotation run in Node. Image checks use the optional native Node package `sharp`, or the system `sips` reader on macOS. Export accepts an existing ONNX file and creates its integrity manifest. It does not claim to validate the ONNX schema or detector accuracy.
+
+Training, checkpoint conversion, evaluation, benchmarking and quantization require an explicitly supplied **native or Node backend** through `--backend /absolute/path`. These former Python framework integrations have not been reimplemented as an ML framework. No backend, model or dependency is silently downloaded. A backend receives a JSON object on standard input with `schemaVersion: 1`, `command`, `options` and `positional`; train/evaluate also receive validated `dataset` information and `pretrained: false`. It must return one JSON object on standard output or fail with a nonzero exit code. Checkpoint export returns an `onnx` path; quantization returns a separate nonempty `model` path, whose digest is computed by this tool. Other results remain backend-reported measurements, not independently verified accuracy claims.
+
+Use a YOLO dataset layout with `images/train`, `images/val`, `labels/train`, `labels/val`, and an explicit local dataset YAML. The validator rejects invalid labels, missing data, non-finite/out-of-range boxes, duplicate classes, and identical images crossing the training/validation boundary. The annotation command converts supplied pixel boxes into normalized YOLO labels. Split and annotate images from your own recordings or another dataset you have permission to use.
+
+For training, supply a local architecture and a backend that trains from scratch. Choose class names and capture conditions before collecting data. Include held-out scenes, game UI scale changes, lighting, occlusion, menus, disconnects, and negative examples. Successful export does not establish detector accuracy.
+
+ONNX export writes a manifest with a SHA-256 digest, model version, input dimensions, class order, confidence/NMS thresholds, license, and explicit `not checked`/`not evaluated` statuses. Existing manifests are preserved. Evaluate the model on the actual validation split before gameplay. Backend benchmarks must report measured latency and machine/provider rather than infer a supported client count.
+
+The desktop import checks the manifest and model digest, bounds file size at 512 MiB, and stores a managed copy under `Sentra/MacroModels`. ONNX detection remains disabled when the native runtime was built without ONNX Runtime. The current adapter accepts a single-image float32 RGB NCHW YOLO-style detector with BCN or BNC output and either class probabilities or an explicit objectness channel. CPU execution uses a shared session and backpressure. Imported class labels are user-supplied and do not become a claim of verified BSS recognition.

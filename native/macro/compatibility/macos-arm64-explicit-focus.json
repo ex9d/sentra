@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-28",
+  "observedAtUtc": "2026-11-28T17:37:12.066315+00:00",
+  "scope": "Newly compiled macOS ARM64 production Rust library plus platform-only OS adapter; controlled receiver exercise",
+  "abiVersion": 1,
+  "runtimeLanguage": "Rust",
+  "newExports": [
+    "sm_focus",
+    "sp_focus"
+  ],
+  "invalidFocusHandle": {
+    "returnCode": -1,
+    "error": "The macro context does not exist"
+  },
+  "capabilities": {
+    "focusedInput": 0,
+    "recording": 0,
+    "capture": 1,
+    "accessibilityPermission": 0,
+    "screenRecordingPermission": 1,
+    "inputMonitoringPermission": 0,
+    "emergencyHotkey": 0,
+    "backgroundInput": 0,
+    "minimizedInput": 0,
+    "physicalInputIsolation": 0
+  },
+  "focusedReceiverExercise": {
+    "physicalInputSubmitted": false,
+    "status": "permissionRequired",
+    "accessibilityPermission": 0,
+    "inputMonitoringPermission": 0,
+    "reason": "Accessibility and Input Monitoring permission is unavailable to this execution process. No permission request or input was submitted."
+  },
+  "checks": {
+    "platformOnlyBuild": "passed",
+    "productionRustBuild": "passed",
+    "rustUnitTests": {
+      "passed": 21,
+      "failed": 0
+    },
+    "strictRustLint": "passed",
+    "referenceCppRegressionSuite": "passed",
+    "intelMacOSPlatformOnlyBuild": "passed; compile only",
+    "intelMacOSRustBuild": "passed; compile only",
+    "windowsRustTypeCheck": "passed; no Windows native compilation or runtime exercise",
+    "unsupportedPlatformCompilation": "passed"
+  },
+  "libraries": {
+    "libSentraMacro.dylib": "2750ba8603ea59d6c11bdbab3ae0d135db8ae24b7e1b9122c71d1a75e2ec1681",
+    "libSentraPlatform.dylib": "e00d224ac606094eef4b750d85f640905d2115249f47609d53311332299d8868"
+  },
+  "actions": {
+    "inputSent": false,
+    "permissionsRequested": false,
+    "permissionsChanged": false,
+    "gameInputSent": false
+  },
+  "nativeFocusRuntime": "not verified; blocked before receiver creation by missing Accessibility and Input Monitoring permissions",
+  "gameAcceptance": "not tested",
+  "windowsRuntime": "not verified",
+  "macOSExactWindowSelection": "Unique same-process Accessibility geometry match for the pinned CGWindow ID; missing or ambiguous matches fail before activation"
+}

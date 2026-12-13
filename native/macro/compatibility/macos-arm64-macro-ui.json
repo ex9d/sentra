@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-28",
+  "scope": "updated Macro UI app; signed bundle; isolated startup and read-only ABI loading",
+  "abiVersion": 1,
+  "resolvedExports": 20,
+  "backend": "Quartz focused input",
+  "aliveAfter5Seconds": true,
+  "configCreated": true,
+  "realAccountDataAccessed": false,
+  "permissionRequests": false,
+  "gameLaunches": false,
+  "inputSent": false,
+  "captureRequested": false,
+  "libraries": {
+    "libSentraMacro.dylib": "883681dab7ba0a405e6de7e88bc55d028b49cfe880b997ac392300db81293c0c",
+    "libSentraPlatform.dylib": "fc245775d5e497092300f6cac25cc9d476756885750b4d29973f9f9a6bec2616"
+  },
+  "gameFlowVerification": "source and deterministic checks; no live Roblox session launched"
+}

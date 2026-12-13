@@ -1,0 +1,1 @@
+export { AboutSettingsTab } from "./AboutSettingsTab";

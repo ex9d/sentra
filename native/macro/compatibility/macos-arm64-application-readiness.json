@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-28",
+  "scope": "signed Sentra app, isolated empty workspace, real native Macro snapshot shown through desktop UI",
+  "macroTabLoaded": true,
+  "observedMissingPermissions": [
+    "Accessibility",
+    "Input Monitoring"
+  ],
+  "noRealAccountsAccessed": true,
+  "inputSent": false,
+  "captureRequested": false,
+  "permissionsRequested": false,
+  "permissionsChanged": false,
+  "gameMovementVerified": false,
+  "note": "The app itself reported missing access; earlier standalone-probe permission results were process-specific."
+}

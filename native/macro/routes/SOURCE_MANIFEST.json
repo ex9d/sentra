@@ -1,0 +1,460 @@
+{
+  "format": "sentra-bss-routes-v1",
+  "paths": [
+    {
+      "key": "collect:antpass",
+      "kind": "collect",
+      "target": "Ant Pass Dispenser",
+      "file": "paths/collections/ant_pass.lua",
+      "sha256": "a70180171097d74a552dcd27b5408bcc13c0e4b296e3b1401697654fa9cb0f8a"
+    },
+    {
+      "key": "collect:blender",
+      "kind": "collect",
+      "target": "Blender",
+      "file": "paths/collections/blender.lua",
+      "sha256": "18d826368e52e0993ce31640efbf9905541ffba1c8e5670fc6a5f6c3af44f536"
+    },
+    {
+      "key": "collect:blueberrydis",
+      "kind": "collect",
+      "target": "Blueberry Dispenser",
+      "file": "paths/collections/blueberry_dispenser.lua",
+      "sha256": "c4b82eccad5262321342bf4be7077462ede50f0db59069ba2635b65c8470ecbe"
+    },
+    {
+      "key": "collect:candles",
+      "kind": "collect",
+      "target": "Honeyday Candles",
+      "file": "paths/collections/candles.lua",
+      "sha256": "4ef486fdb2ff140e6911d0409b1c1f9e01bded94c058e84cb90a051a02cc9d24"
+    },
+    {
+      "key": "collect:clock",
+      "kind": "collect",
+      "target": "Wealth Clock",
+      "file": "paths/collections/wealth_clock.lua",
+      "sha256": "4c83c45573ecb60232c00f5b3335b08fa894472480fd8b24a8614829a62f28f4"
+    },
+    {
+      "key": "collect:coconutdis",
+      "kind": "collect",
+      "target": "Coconut Dispenser",
+      "file": "paths/collections/coconut_dispenser.lua",
+      "sha256": "12dca9a1e8bbaea5b1b4ef6d133c0f8b064b0875c2d44359100646c9d34093a6"
+    },
+    {
+      "key": "collect:extrememm",
+      "kind": "collect",
+      "target": "Extreme Memory Match",
+      "file": "paths/collections/extreme_memory_match.lua",
+      "sha256": "9ccf56538d4a41c5e4bb7739c1b12be68c30f1cce46597ffd04f87ff27e88cec"
+    },
+    {
+      "key": "collect:feast",
+      "kind": "collect",
+      "target": "Beesmas Feast",
+      "file": "paths/collections/beesmas_feast.lua",
+      "sha256": "45c4b5bc9b2993b66acb9b6615859edf3fd959c7e886d18d007628f7c095a6e0"
+    },
+    {
+      "key": "collect:gingerbread",
+      "kind": "collect",
+      "target": "Gingerbread House",
+      "file": "paths/collections/gingerbread_house.lua",
+      "sha256": "9a737ef66d1c8ef0ec7f28cb547f275fe2c884dd8f4e12f15a155a51644aacf2"
+    },
+    {
+      "key": "collect:gluedis",
+      "kind": "collect",
+      "target": "Glue Dispenser",
+      "file": "paths/collections/glue_dispenser.lua",
+      "sha256": "a5658e68c9ee6cb72162be4887064a88b334f8a7782b6fc0fd980ffb39ee5632"
+    },
+    {
+      "key": "collect:gummybeacon",
+      "kind": "collect",
+      "target": "Gummy Beacon",
+      "file": "paths/collections/gummy_beacon.lua",
+      "sha256": "b5115557f940da95894b7d22e362665d69370ed0b244a8fc81c20928cde2eebd"
+    },
+    {
+      "key": "collect:honeydis",
+      "kind": "collect",
+      "target": "Honey Dispenser",
+      "file": "paths/collections/honey_dispenser.lua",
+      "sha256": "4527d9f0876468c4772607605a7036b0a795f2629906c8c7c07e3d1afaa074f4"
+    },
+    {
+      "key": "collect:honeylb",
+      "kind": "collect",
+      "target": "Honey Leaderboard",
+      "file": "paths/collections/honey_leaderboard.lua",
+      "sha256": "20fd41f6f62c3bddb82a6bbb870882c814d215a8d85fe7bf5676bda0596ac9f7"
+    },
+    {
+      "key": "collect:honeystorm",
+      "kind": "collect",
+      "target": "Honeystorm Summon",
+      "file": "paths/collections/honeystorm.lua",
+      "sha256": "34ee0867f1173c12a00b5ff87b1d3e194edb4e5e8d96bcfa86ed49515871ab92"
+    },
+    {
+      "key": "collect:lidart",
+      "kind": "collect",
+      "target": "Onett's Lid Art",
+      "file": "paths/collections/lid_art.lua",
+      "sha256": "01aec2cdfe144f4dc38775e00dbf688f29ee329e13b28f7185688befd15ddb7d"
+    },
+    {
+      "key": "collect:megamm",
+      "kind": "collect",
+      "target": "Mega Memory Match",
+      "file": "paths/collections/mega_memory_match.lua",
+      "sha256": "99e9bc32f40c55306fdde1e19536700717e3c75d4fdaedbf118a7f6e12145d92"
+    },
+    {
+      "key": "collect:nightmm",
+      "kind": "collect",
+      "target": "Night Memory Match",
+      "file": "paths/collections/night_memory_match.lua",
+      "sha256": "444b1bba3dc6c3ad8a3caf1ae6cf47399b548dded59645be5a8dd642e0c9ec24"
+    },
+    {
+      "key": "collect:normalmm",
+      "kind": "collect",
+      "target": "Memory Match",
+      "file": "paths/collections/memory_match.lua",
+      "sha256": "759401343a2e89a89edaa21da9e89d70970b3556aac9263ca2527ae51f5fd063"
+    },
+    {
+      "key": "collect:rbpdelevel",
+      "kind": "collect",
+      "target": "Robo Party Delevel",
+      "file": "paths/collections/robo_party_delevel.lua",
+      "sha256": "a3a7860fe100991f641cad46f8ef13de9015f58c92482c76f9e38b4f2021fb7e"
+    },
+    {
+      "key": "collect:robopass",
+      "kind": "collect",
+      "target": "Robo Pass Dispenser",
+      "file": "paths/collections/robo_pass.lua",
+      "sha256": "adc639fc3cbcbdd0067caf83da6389f8d2922a02ae4c6a0209d54d6733cabb6a"
+    },
+    {
+      "key": "collect:royaljellydis",
+      "kind": "collect",
+      "target": "Royal Jelly Dispenser",
+      "file": "paths/collections/royal_jelly_dispenser.lua",
+      "sha256": "5fffa784a0c28275ce9650194eefacfb677f5aa7265653952c129fab26884199"
+    },
+    {
+      "key": "collect:samovar",
+      "kind": "collect",
+      "target": "Samovar",
+      "file": "paths/collections/samovar.lua",
+      "sha256": "51531b97823f9f86590edd21461f1963a852fa461a6c8981b0610e50a47de72e"
+    },
+    {
+      "key": "collect:snowmachine",
+      "kind": "collect",
+      "target": "Snow Machine",
+      "file": "paths/collections/snow_machine.lua",
+      "sha256": "1fe08600dff382b49d3fb0e87d9ba426e26d7013ef7aa7b69d2b68371fab5d20"
+    },
+    {
+      "key": "collect:stickerprinter",
+      "kind": "collect",
+      "target": "Sticker Printer",
+      "file": "paths/collections/sticker_printer.lua",
+      "sha256": "ba21d769a44f9b84fc7aaf010b69aab49ed15856ebe64f21a7a986d42e7eb696"
+    },
+    {
+      "key": "collect:stickerstack",
+      "kind": "collect",
+      "target": "Sticker Stack",
+      "file": "paths/collections/sticker_stack.lua",
+      "sha256": "5723e118748fca22fa76282159e2be7ee9d52118ac53edd36eb8dcc547ef300a"
+    },
+    {
+      "key": "collect:stockings",
+      "kind": "collect",
+      "target": "Stockings",
+      "file": "paths/collections/stockings.lua",
+      "sha256": "a52461dcc4c56b71a4372d60d9ed0e5c781b11a6394037684a524008ba944901"
+    },
+    {
+      "key": "collect:strawberrydis",
+      "kind": "collect",
+      "target": "Strawberry Dispenser",
+      "file": "paths/collections/strawberry_dispenser.lua",
+      "sha256": "92a02bcf6639006c64e2660525ce582dbf31e347b3873fdc578c4e1b0673e902"
+    },
+    {
+      "key": "collect:treatdis",
+      "kind": "collect",
+      "target": "Treat Dispenser",
+      "file": "paths/collections/treat_dispenser.lua",
+      "sha256": "00fe6c98732a15f3042f992c0414e14e3c93c0a73c9e6a2c12e185bc6ca6e4b8"
+    },
+    {
+      "key": "collect:windshrine",
+      "kind": "collect",
+      "target": "Wind Shrine",
+      "file": "paths/collections/wind_shrine.lua",
+      "sha256": "1dcc28163817ea7cde5fea367d6880c5a4754f7376ac25c7dbbdcf9e9c04a0c1"
+    },
+    {
+      "key": "collect:wintermm",
+      "kind": "collect",
+      "target": "Winter Memory Match",
+      "file": "paths/collections/winter_memory_match.lua",
+      "sha256": "af3c60662cb30c967a83a5ab3c8093dd8df6596922c89959bbb0409d3a42d95d"
+    },
+    {
+      "key": "collect:wreath",
+      "kind": "collect",
+      "target": "Honey Wreath",
+      "file": "paths/collections/honey_wreath.lua",
+      "sha256": "ca9c0edc400c4d7712ca59050f7e6854fa4ca9e8bd4342cd241156006a691b7d"
+    },
+    {
+      "key": "field:bamboo",
+      "kind": "field",
+      "target": "Bamboo",
+      "file": "paths/fields/bamboo.lua",
+      "sha256": "99a6d32586fe825f3004b7bc131993a2d059013eb7af4e73814604d35100bdca"
+    },
+    {
+      "key": "field:blueflower",
+      "kind": "field",
+      "target": "Blue Flower",
+      "file": "paths/fields/blue_flower.lua",
+      "sha256": "5a92b108ce370e16d8f87d5c1a938b1e324515a924b1e157d6e1118c14e14677"
+    },
+    {
+      "key": "field:cactus",
+      "kind": "field",
+      "target": "Cactus",
+      "file": "paths/fields/cactus.lua",
+      "sha256": "0331a3ec7505b00fcae3ab2f9a9eaf8f98766612f3e6f529e754a319158b3061"
+    },
+    {
+      "key": "field:clover",
+      "kind": "field",
+      "target": "Clover",
+      "file": "paths/fields/clover.lua",
+      "sha256": "c4ac1fe4fcbab7ef14c3d9280a70b10ebf6c3e1d987a2a0025f31b78fb7f583b"
+    },
+    {
+      "key": "field:coconut",
+      "kind": "field",
+      "target": "Coconut",
+      "file": "paths/fields/coconut.lua",
+      "sha256": "dd4d3020fe5238a44002f8d3a71c3d5313fa4bab9f76b9cfaca6ddad8c993d42"
+    },
+    {
+      "key": "field:dandelion",
+      "kind": "field",
+      "target": "Dandelion",
+      "file": "paths/fields/dandelion.lua",
+      "sha256": "bb7718cf5d755a74b5fb16d16505b67bc0e944915be1d17fbceae9f4b257e834"
+    },
+    {
+      "key": "field:mountaintop",
+      "kind": "field",
+      "target": "Mountain Top",
+      "file": "paths/fields/mountain_top.lua",
+      "sha256": "acebf7286741a461740ce4db2fc448ac0823510730eeb5759e69dee039e274f2"
+    },
+    {
+      "key": "field:mushroom",
+      "kind": "field",
+      "target": "Mushroom",
+      "file": "paths/fields/mushroom.lua",
+      "sha256": "40d5b4a4f840e338b6f4c7b3e15da735ded2defae3d707959f7680d3eeb5b84a"
+    },
+    {
+      "key": "field:pepper",
+      "kind": "field",
+      "target": "Pepper",
+      "file": "paths/fields/pepper.lua",
+      "sha256": "97bab68479aba6811fc2149e01b6b853d3bd0386522e51985171e419f672b6c0"
+    },
+    {
+      "key": "field:pineapple",
+      "kind": "field",
+      "target": "Pineapple",
+      "file": "paths/fields/pineapple.lua",
+      "sha256": "f863094ab621488feee8b9537b0e54db2984b2ed8e8670981e95b042ba4a8c4c"
+    },
+    {
+      "key": "field:pinetree",
+      "kind": "field",
+      "target": "Pine Tree",
+      "file": "paths/fields/pine_tree.lua",
+      "sha256": "18a9a82a6242b4f0c911e6e80a279fe7238c1124ec79558fcb6176c1e66032fb"
+    },
+    {
+      "key": "field:pumpkin",
+      "kind": "field",
+      "target": "Pumpkin",
+      "file": "paths/fields/pumpkin.lua",
+      "sha256": "8e5c4c932a8941ee0060f6614155d822f5d2882ca45f1ec2f5760ad4433c56f6"
+    },
+    {
+      "key": "field:rose",
+      "kind": "field",
+      "target": "Rose",
+      "file": "paths/fields/rose.lua",
+      "sha256": "4ce76f2ab15274843ea430c4af1e05abab37d8689d912cf3873106bca55cf802"
+    },
+    {
+      "key": "field:spider",
+      "kind": "field",
+      "target": "Spider",
+      "file": "paths/fields/spider.lua",
+      "sha256": "ee580253454675b363d8d74d59b1e99fa5916f55d979b616ee52cc7a2f1f280d"
+    },
+    {
+      "key": "field:strawberry",
+      "kind": "field",
+      "target": "Strawberry",
+      "file": "paths/fields/strawberry.lua",
+      "sha256": "8fc98390e09d8498986e86f2eacb91c80e17de37f996d626e073ca9c62033d7a"
+    },
+    {
+      "key": "field:stump",
+      "kind": "field",
+      "target": "Stump",
+      "file": "paths/fields/stump.lua",
+      "sha256": "6b127930a729462e73f18dd1eed593a45161c77c31135b8115b14f69b2c02d7e"
+    },
+    {
+      "key": "field:sunflower",
+      "kind": "field",
+      "target": "Sunflower",
+      "file": "paths/fields/sunflower.lua",
+      "sha256": "84a877ace2ea423135593415b5cb3087dfa8404c35598106ac888a816299ca50"
+    },
+    {
+      "key": "return:bamboo",
+      "kind": "return",
+      "target": "Bamboo",
+      "file": "paths/returns/bamboo.lua",
+      "sha256": "e1453691ea905d16dd1e80adb98970f614189ba904e5c425b09e82a12e97362a"
+    },
+    {
+      "key": "return:blueflower",
+      "kind": "return",
+      "target": "Blue Flower",
+      "file": "paths/returns/blue_flower.lua",
+      "sha256": "151dbb63ba113caedbf5243348d312d321f31e8e705a0265365abb3b17cbabbb"
+    },
+    {
+      "key": "return:cactus",
+      "kind": "return",
+      "target": "Cactus",
+      "file": "paths/returns/cactus.lua",
+      "sha256": "199d135b8fd753808830cdb92a7217ee1ba2884277b771a423087e8859b44b96"
+    },
+    {
+      "key": "return:clover",
+      "kind": "return",
+      "target": "Clover",
+      "file": "paths/returns/clover.lua",
+      "sha256": "77d9d4bcccf41159d3f2fd400290b445c38b7e4b317c22004c03e3d9b452dcb2"
+    },
+    {
+      "key": "return:coconut",
+      "kind": "return",
+      "target": "Coconut",
+      "file": "paths/returns/coconut.lua",
+      "sha256": "2a256b8299a0ef22cf742161bb92025d75015e061f67742876b2fadeb60efe53"
+    },
+    {
+      "key": "return:dandelion",
+      "kind": "return",
+      "target": "Dandelion",
+      "file": "paths/returns/dandelion.lua",
+      "sha256": "95e552801362c2ff1d7d0a4408c5e2e40379bb465645a84f5396090abe8fd873"
+    },
+    {
+      "key": "return:mountaintop",
+      "kind": "return",
+      "target": "Mountain Top",
+      "file": "paths/returns/mountain_top.lua",
+      "sha256": "9bc22d3d58eb2b435ec790b191a0317f29ead8618cf92522dd93fef843c9d6d9"
+    },
+    {
+      "key": "return:mushroom",
+      "kind": "return",
+      "target": "Mushroom",
+      "file": "paths/returns/mushroom.lua",
+      "sha256": "eafbbbef861881bc4a11663a4f1a968d03c75e18bc04ef252affce9decc2cd5b"
+    },
+    {
+      "key": "return:pepper",
+      "kind": "return",
+      "target": "Pepper",
+      "file": "paths/returns/pepper.lua",
+      "sha256": "c38fb2947ceb119d5cf6af76ec635982c37f97ce34b735342db65fe843e1b0fa"
+    },
+    {
+      "key": "return:pineapple",
+      "kind": "return",
+      "target": "Pineapple",
+      "file": "paths/returns/pineapple.lua",
+      "sha256": "5371daab5b5d0798dd5dec47b46c3dc20735441300cf98f62ed1711b1995f7d5"
+    },
+    {
+      "key": "return:pinetree",
+      "kind": "return",
+      "target": "Pine Tree",
+      "file": "paths/returns/pine_tree.lua",
+      "sha256": "f9391ab81945b3413c78fabd78d3bfcea4b57358b29b37a8ab00d0734248e19c"
+    },
+    {
+      "key": "return:pumpkin",
+      "kind": "return",
+      "target": "Pumpkin",
+      "file": "paths/returns/pumpkin.lua",
+      "sha256": "816ee1c326bf2edf471b72fceb0988262560b0c81bb8f8a1907d29ff8a00cac7"
+    },
+    {
+      "key": "return:rose",
+      "kind": "return",
+      "target": "Rose",
+      "file": "paths/returns/rose.lua",
+      "sha256": "dcf44bf3699420e032f96869bfdbf3a8f2975e8264ae352f6b9a48d4312d8074"
+    },
+    {
+      "key": "return:spider",
+      "kind": "return",
+      "target": "Spider",
+      "file": "paths/returns/spider.lua",
+      "sha256": "a9d823068079e73b3a0ea862e1c9935fa2b2cc52e9a66af6e17e075433c0a011"
+    },
+    {
+      "key": "return:strawberry",
+      "kind": "return",
+      "target": "Strawberry",
+      "file": "paths/returns/strawberry.lua",
+      "sha256": "0cb849f6a33c66a1f5ca48bdd99660994ffb97307ae942729d772128222d1e00"
+    },
+    {
+      "key": "return:stump",
+      "kind": "return",
+      "target": "Stump",
+      "file": "paths/returns/stump.lua",
+      "sha256": "f6ed573f73e6fa18ca56fd22c664dea1a83357e7d952b57c2a0b6754b0e6e5e5"
+    },
+    {
+      "key": "return:sunflower",
+      "kind": "return",
+      "target": "Sunflower",
+      "file": "paths/returns/sunflower.lua",
+      "sha256": "3038a971ae9907d3f88a2c80b21e910c7ec0c950e8a9fe1d025a4af65608c297"
+    }
+  ]
+}

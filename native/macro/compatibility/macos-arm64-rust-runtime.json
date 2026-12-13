@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-28",
+  "scope": "packaged macOS ARM64 Rust runtime and adjacent platform adapter; read-only capabilities",
+  "abiVersion": 1,
+  "resolvedExports": 20,
+  "runtimeLanguage": "Rust",
+  "osAdapter": "C++20/Objective-C++",
+  "capabilities": {
+    "abiVersion": 1,
+    "focusedInput": 0,
+    "recording": 0,
+    "capture": 1,
+    "accessibility": 0,
+    "screenRecording": 1,
+    "inputMonitoring": 0,
+    "backgroundInput": 0,
+    "minimizedInput": 0,
+    "physicalIsolation": 0,
+    "emergencyHook": 0
+  },
+  "backend": "Quartz focused input",
+  "onnxAvailable": false,
+  "libraries": {
+    "libSentraMacro.dylib": "883681dab7ba0a405e6de7e88bc55d028b49cfe880b997ac392300db81293c0c",
+    "libSentraPlatform.dylib": "f0b2b4ae7a1137cd5ef2874c5408c0c58571b7cde96d2790ed9a8f4a24a0f023"
+  },
+  "actions": {
+    "inputSent": false,
+    "captureRequested": false,
+    "permissionsRequested": false
+  },
+  "gameAcceptance": "not verified",
+  "windowsRuntime": "not verified",
+  "intelMacOS": "compile checked only"
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Sentra",
+  "version": "2.0.0",
+  "identifier": "com.sentra.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev:web",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build:web",
+    "frontendDist": "../dist-web"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://*.rbxcdn.com https://*.roblox.com https://*.rolimons.com; font-src 'self' data: https://fonts.gstatic.com; connect-src ipc: http://ipc.localhost https://*.rbxcdn.com; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'",
+      "devCsp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://*.rbxcdn.com https://*.roblox.com https://*.rolimons.com; font-src 'self' data: https://fonts.gstatic.com; connect-src ipc: http://ipc.localhost http://localhost:1420 ws://localhost:1420 https://*.rbxcdn.com; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'",
+      "capabilities": ["main"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "icon": [
+      "../assets/branding/32x32.png",
+      "../assets/branding/128x128.png",
+      "../assets/branding/icon.icns",
+      "../assets/branding/icon.ico"
+    ],
+    "targets": ["app", "dmg", "nsis"],
+    "resources": {
+      "native/": "native/",
+      "../native/macro/routes/LICENSE.md": "licenses/Sentra-Routes-LICENSE.md",
+      "../native/macro/routes/NOTICE.md": "licenses/Sentra-Routes-NOTICE.md",
+      "../native/macro/navigation-assets/NOTICE.md": "licenses/NatroMacro-vision-NOTICE.md",
+      "../assets/lists/roblox_items.db": "catalog/roblox_items.db"
+    },
+    "macOS": { "minimumSystemVersion": "11.0" },
+    "windows": { "nsis": { "installMode": "currentUser" } }
+  }
+}

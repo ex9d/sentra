@@ -1,0 +1,1 @@
+export { SecuritySettingsTab } from "./SecuritySettingsTab";

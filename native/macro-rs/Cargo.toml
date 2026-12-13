@@ -1,0 +1,16 @@
+[package]
+name = "sentra-macro"
+version = "1.0.0"
+edition = "2021"
+build = "build.rs"
+
+[lib]
+name = "SentraMacro"
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
+
+[workspace]

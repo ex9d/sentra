@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-02",
+  "app": "/Users/admin/Downloads/sentra-main/src-tauri/target/release/bundle/macos/Sentra.app",
+  "identifier": "com.sentra.desktop",
+  "executableSha256": "10cc89e39cd0fc982cce886f24257e7eadc3be79f0cca96eccca11c48608ad5a",
+  "engineSha256": "062cfc413aea82abe2b3570b4640b543ede5ba646c347cda6dfba3c5d2df2d47",
+  "routeCatalogSha256": "b146b0b426616c54a85dd51664f6b07dc155ab8bda454e0a7870d4c98e4103a1",
+  "exports": [
+    "sm_abi_version",
+    "sm_capabilities",
+    "sm_capture",
+    "sm_context_create",
+    "sm_context_destroy",
+    "sm_control",
+    "sm_emergency_stop",
+    "sm_focus",
+    "sm_infer",
+    "sm_inference_available",
+    "sm_model_destroy",
+    "sm_model_load",
+    "sm_record_begin",
+    "sm_record_end",
+    "sm_request_permissions",
+    "sm_shutdown",
+    "sm_start",
+    "sm_status",
+    "sm_template_create",
+    "sm_template_destroy",
+    "sm_template_match"
+  ],
+  "licenses": {
+    "NatroMacro-LICENSE.md": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "NatroMacro-routes-NOTICE.md": "ad3146e9e0c8b0f82ebc5ca3e4bb8ebf66d31598f496d016c5ea351e1954e003",
+    "NatroMacro-vision-NOTICE.md": "4132ce03252721caac6c0cd9d1603990906b22572fe5188e3252042fffa148ee"
+  },
+  "signature": "ad-hoc; deep/strict verification passed",
+  "liveGameTest": "not performed; code-only scope",
+  "rendererTests": 191,
+  "nativeTests": 197,
+  "optionalNativeTestsIgnored": 1
+}

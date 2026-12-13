@@ -1,0 +1,48 @@
+-- Sentra BSS Route: Pine Tree (Field Travel)
+-- Coordinate frame: hive-facing yaw 0; 1 tile = 4 studs at calibrated unbuffed speed
+
+return route({
+  key = "field:pinetree",
+  kind = "field",
+  target = "Pine Tree",
+  steps = {
+    branch(method("cannon"), {
+      ramp(),
+      cannon(),
+      keyDown("interact"),
+      wait(100),
+      keyUp("interact"),
+      keyDown("right"),
+      keyDown("back"),
+      wait(925),
+      tap("jump"),
+      tap("jump"),
+      wait(4500),
+      keyUp("back"),
+      wait(500),
+      keyUp("right"),
+      tap("jump"),
+      tap("camLeft"),
+      tap("camLeft"),
+      tap("camLeft"),
+      tap("camLeft"),
+      wait(2000),
+    }, {
+      ramp(),
+      walk(67.5, "back", "left"),
+      tap("camRight"),
+      tap("camRight"),
+      tap("camRight"),
+      tap("camRight"),
+      walk(31, "forward"),
+      walk(7.8, "left"),
+      walk(10, "back"),
+      walk(5, "right"),
+      walk(1.5, "forward"),
+      walk(60, "left"),
+      walk(3.75, "right"),
+      walk(38, "forward"),
+      walk(33, "left", "forward"),
+    }),
+  },
+})

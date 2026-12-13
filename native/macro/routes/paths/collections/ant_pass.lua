@@ -1,0 +1,36 @@
+-- Sentra BSS Route: Ant Pass Dispenser (Collection Trip)
+-- Coordinate frame: hive-facing yaw 0; 1 tile = 4 studs at calibrated unbuffed speed
+
+return route({
+  key = "collect:antpass",
+  kind = "collect",
+  target = "Ant Pass Dispenser",
+  steps = {
+    walk(3, "forward"),
+    walk(52, "left"),
+    walk(3, "forward"),
+    keyDown("forward"),
+    keyDown("jump"),
+    wait(300),
+    keyUp("jump"),
+    walk(5, "right"),
+    keyDown("jump"),
+    wait(300),
+    keyUp("jump"),
+    keyUp("forward"),
+    wait(500),
+    walk(2, "forward"),
+    walk(15, "right"),
+    walk(6, "forward", "right"),
+    walk(7, "forward"),
+    walk(5, "back", "left"),
+    walk(23, "forward"),
+    walk(12, "left"),
+    walk(8, "left", "forward"),
+    walk(10, "forward"),
+    walk(5, "right"),
+    walk(25, "forward", "right"),
+    walk(25, "left"),
+    walk(17, "back"),
+  },
+})

@@ -1,0 +1,105 @@
+[package]
+name = "sentra"
+default-run = "sentra"
+version = "2.0.0"
+description = "Sentra native desktop services"
+edition = "2024"
+rust-version = "1.88"
+license = "GPL-3.0-only"
+
+[lib]
+name = "sentra_native"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "sentra"
+path = "src/main.rs"
+required-features = ["desktop"]
+
+[[example]]
+name = "browser-smoke"
+required-features = ["ipc-tests"]
+
+[features]
+default = ["desktop"]
+ipc-tests = ["desktop", "tauri/test"]
+desktop = ["dep:tauri", "dep:tauri-plugin-dialog", "dep:tauri-plugin-opener", "dep:tauri-plugin-single-instance", "dep:tauri-plugin-window-state", "dep:tauri-plugin-notification", "dep:arboard"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+arboard = { version = "=3.6.1", default-features = false, optional = true }
+aes = "0.8"
+aes-gcm = { version = "0.10", features = ["std"] }
+argon2 = "0.5"
+base64 = "0.22"
+cbc = { version = "0.1", features = ["alloc", "block-padding"] }
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "6"
+flate2 = "1"
+hex = "0.4"
+log = "0.4"
+libloading = "0.7.4"
+md-5 = "0.10"
+mlua = { version = "=0.11.5", default-features = false, features = ["lua54", "vendored"] }
+notify = "8"
+pbkdf2 = "0.12"
+rand = "0.8"
+regex = "1"
+quick-xml = "0.42"
+reqwest = { version = "0.12", default-features = false, features = ["native-tls", "json", "gzip", "brotli", "stream"] }
+rusqlite = { version = "0.37", features = ["bundled"] }
+scrypt = "0.11"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha1 = "0.10"
+sha2 = "0.10"
+subtle = "2"
+sysinfo = { version = "0.37", default-features = false, features = ["system"] }
+tauri = { version = "~2.11.6", optional = true, features = ["tray-icon"] }
+tauri-plugin-dialog = { version = "2", optional = true }
+tauri-plugin-opener = { version = "2", optional = true }
+tauri-plugin-single-instance = { version = "2", optional = true }
+tauri-plugin-window-state = { version = "2", optional = true }
+tauri-plugin-notification = { version = "2", optional = true }
+tempfile = "3"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "fs", "process", "io-util", "net"] }
+tokio-util = "0.7"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+url = { version = "2", features = ["serde"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+zeroize = { version = "1", features = ["derive"] }
+zip = { version = "4", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+security-framework = "3"
+core-graphics = { version = "0.25", features = ["elcapitan"] }
+core-foundation = "0.10"
+block2 = "0.6"
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSRunningApplication", "NSWorkspace", "libc", "block2"] }
+objc2-core-foundation = { version = "0.3", default-features = false, features = ["std", "CFData"] }
+objc2-core-graphics = { version = "0.3", default-features = false, features = ["std", "CGColorSpace", "CGDataProvider", "CGImage"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSBundle", "NSDictionary", "NSError", "NSHTTPCookie", "NSString", "NSURL"] }
+objc2-vision = { version = "0.3", default-features = false, features = ["std", "VNObservation", "VNRecognizeTextRequest", "VNRequest", "VNRequestHandler", "VNTypes", "objc2-core-foundation", "objc2-core-graphics"] }
+objc2-web-kit = { version = "0.3", default-features = false, features = ["std", "block2", "WKHTTPCookieStore", "WKWebView", "WKWebViewConfiguration", "WKWebsiteDataStore"] }
+
+[target.'cfg(windows)'.dependencies]
+webview2-com = "0.38"
+windows-core = "0.61"
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Cryptography", "Win32_System_Memory", "Win32_System_Threading", "Win32_System_JobObjects", "Win32_UI_WindowsAndMessaging", "Win32_System_ProcessStatus", "Win32_System_SystemInformation", "Win32_UI_Input_KeyboardAndMouse"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
+
+[profile.dev]
+debug = 1

@@ -1,0 +1,12 @@
+# Text checkouts stay LF on every platform: the bundled macro route catalog
+# pins SHA-256 hashes of the Lua sources, and Windows CRLF checkouts break them.
+* text=auto eol=lf
+
+# Real binaries must never be normalized.
+*.png binary
+*.rgba binary
+*.dds binary
+*.ttf binary
+*.db binary
+*.ico binary
+*.icns binary

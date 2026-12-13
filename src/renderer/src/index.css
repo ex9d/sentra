@@ -1,0 +1,1027 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Geist";
+  src: url("@assets/fonts/Geist.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("@assets/fonts/JetBrainsMono.ttf") format("truetype");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-sans:
+    "Geist", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    sans-serif;
+  --accent-color: #5e6ad2;
+  --accent-color-rgb: 94, 106, 210;
+  --accent-color-foreground: #ffffff;
+  --accent-color-muted: rgba(94, 106, 210, 0.9);
+  --accent-color-border: rgba(94, 106, 210, 0.35);
+  --accent-color-soft: rgba(94, 106, 210, 0.15);
+  --accent-color-faint: rgba(94, 106, 210, 0.08);
+  --accent-color-ring: rgba(94, 106, 210, 0.12);
+  --accent-color-shadow: rgba(94, 106, 210, 0);
+  --accent-color-glow: rgba(var(--accent-color-rgb), 0.25);
+  /* Accent used as *text* on dark surfaces needs a lighter tint to reach
+     AA contrast (the solid accent is only 4.23:1 on --color-app-bg). Derived
+     from --accent-color so a custom accent chosen in Settings flows into
+     gradient text, active tab labels, and icon glows too. */
+  --accent-color-text: color-mix(in srgb, var(--accent-color) 72%, #ffffff);
+
+  --color-app-bg: #09090b;
+  --color-surface: #121214;
+  --color-surface-strong: #18181b;
+  --color-surface-muted: #27272a;
+  --color-surface-hover: #27272a;
+  --color-titlebar: #121214;
+
+  --color-border: #27272a;
+  --color-border-strong: #3f3f46;
+  --color-border-subtle: rgba(255, 255, 255, 0.04);
+
+  --color-text-primary: #fafafa;
+  --color-text-secondary: #a1a1aa;
+  /* 4.78:1 on --color-surface-strong, 5.37:1 on --color-app-bg (AA). */
+  --color-text-muted: #84848d;
+  --color-muted-bg: rgba(255, 255, 255, 0.03);
+  --focus-ring: rgba(255, 255, 255, 0.14);
+
+  --shadow-lg:
+    0 12px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.5);
+
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-pill: 999px;
+
+  --icon-stroke-width: 1.85;
+
+  --control-radius: var(--radius-lg);
+  --menu-radius: var(--radius-xl);
+
+  --ui-transition-duration: 200ms;
+  --icon-size-scale: 1;
+  --font-weight-base: 400;
+
+  /* Stacking ladder. Prefer these over ad-hoc z-index values so new layers
+     cannot accidentally sit above dialogs, toasts or tooltips. */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 20;
+  --z-overlay: 40;
+  --z-modal: 60;
+  --z-popover: 1000;
+  --z-toast: 2000;
+  --z-tooltip: 3000;
+  --z-system: 4000;
+
+  /* Motion scale -------------------------------------------------------- */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-slow: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.3, 0.64, 1);
+
+  /* Content shell radius. Referenced widely by Macro panels; resolves
+     automatically through the data-radius overrides below. */
+  --content-radius: var(--radius-xl);
+
+  /* Depth --------------------------------------------------------------- */
+  --hairline-top: inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+  --shadow-card-hover:
+    0 12px 30px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-accent-soft: 0 8px 24px -12px var(--accent-color-glow);
+  --selection-bg: rgba(var(--accent-color-rgb), 0.3);
+}
+
+:root {
+  --dialog-blur: 12px;
+  --bento-gap: 0.75rem;
+  --bento-pad: 0.875rem;
+  --bento-icon-size: 32px;
+  --bento-text-sm: 0.75rem;
+  --bento-text-xs: 0.625rem;
+}
+
+/* Density scales Tailwind v4's spacing base, so padding, gaps, and control
+   sizes tighten up together instead of the setting being a no-op. */
+[data-density="compact"] {
+  --spacing: 0.232rem;
+  --bento-gap: 0.5rem;
+  --bento-pad: 0.625rem;
+  --bento-icon-size: 28px;
+  --bento-text-sm: 0.7rem;
+  --bento-text-xs: 0.55rem;
+}
+[data-density="relaxed"] {
+  --spacing: 0.268rem;
+  --bento-gap: 1.25rem;
+  --bento-pad: 1.25rem;
+  --bento-icon-size: 40px;
+  --bento-text-sm: 0.875rem;
+  --bento-text-xs: 0.75rem;
+}
+
+[data-blur="light"] {
+  --dialog-blur: 4px;
+}
+[data-blur="heavy"] {
+  --dialog-blur: 24px;
+}
+
+[data-glassmorphism="true"] {
+  --color-surface: rgba(18, 18, 20, 0.4);
+  --color-surface-strong: rgba(24, 24, 27, 0.5);
+  --color-surface-muted: rgba(39, 39, 42, 0.4);
+  --color-surface-hover: rgba(255, 255, 255, 0.05);
+  --color-app-bg: transparent;
+  --glass-blur: blur(24px);
+}
+
+.glass-panel {
+  backdrop-filter: var(--glass-blur, none);
+  -webkit-backdrop-filter: var(--glass-blur, none);
+}
+
+.gap-bento {
+  gap: var(--bento-gap);
+}
+.p-bento {
+  padding: var(--bento-pad);
+}
+
+[data-radius="sharp"] {
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+}
+[data-radius="pill"] {
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+}
+
+[data-nav-border="none"] header,
+[data-nav-border="none"] aside {
+  border-color: transparent !important;
+}
+[data-nav-border="subtle"] header,
+[data-nav-border="subtle"] aside {
+  border-color: var(--color-border-subtle) !important;
+}
+
+[data-icon-weight="light"] .lucide {
+  stroke-width: 1.4;
+}
+[data-icon-weight="bold"] .lucide {
+  stroke-width: 2.4;
+}
+
+[data-motion="none"] * {
+  transition-duration: 0ms !important;
+  animation-duration: 0ms !important;
+}
+/* A frozen spinner reads as a hung app. Keep state indicators alive even when
+   the app-level motion setting is Off (mirrors the reduced-motion rule). */
+[data-motion="none"] .animate-spin {
+  animation-duration: 1.2s !important;
+  animation-iteration-count: infinite !important;
+}
+[data-motion="fast"] {
+  --ui-transition-duration: 100ms;
+  --motion-fast: 80ms;
+  --motion-base: 120ms;
+  --motion-slow: 180ms;
+}
+[data-motion="slow"] {
+  --ui-transition-duration: 400ms;
+  --motion-fast: 200ms;
+  --motion-base: 320ms;
+  --motion-slow: 480ms;
+}
+
+[data-font-weight="light"] body {
+  font-weight: 300;
+}
+[data-font-weight="medium"] body {
+  font-weight: 500;
+}
+
+.lucide {
+  stroke-width: var(--icon-stroke-width);
+}
+
+.privacy-mode .privacy-blur {
+  filter: blur(16px);
+}
+
+[data-theme="light"] {
+  --color-app-bg: #fafafa;
+  --color-surface: #ffffff;
+  --color-surface-strong: #f4f4f5;
+  --color-surface-muted: #e4e4e7;
+  --color-surface-hover: #e4e4e7;
+  --color-titlebar: #ffffff;
+
+  --color-border: #e4e4e7;
+  --color-border-strong: #d4d4d8;
+  --color-border-subtle: rgba(15, 23, 42, 0.04);
+
+  --color-text-primary: #09090b;
+  --color-text-secondary: #52525b;
+  /* 5.70:1 on --color-app-bg, 4.69:1 on --color-surface-muted (AA). */
+  --color-text-muted: #63636b;
+  --color-muted-bg: #f4f4f5;
+  --focus-ring: rgba(var(--accent-color-rgb), 0.35);
+
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-card-hover:
+    0 12px 28px -14px rgba(15, 23, 42, 0.24), 0 0 0 1px rgba(15, 23, 42, 0.04);
+  --hairline-top: inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+  --accent-color-glow: rgba(var(--accent-color-rgb), 0.2);
+  --accent-color-text: color-mix(in srgb, var(--accent-color) 78%, #000000);
+}
+
+.bg-neutral-950,
+.bg-neutral-900 {
+  background-color: var(--color-surface) !important;
+}
+
+.bg-neutral-900\/30,
+.bg-neutral-900\/40,
+.bg-neutral-900\/50 {
+  background-color: var(--color-surface-muted) !important;
+}
+
+.bg-neutral-900\/60,
+.bg-neutral-900\/80 {
+  background-color: var(--color-surface-strong) !important;
+}
+
+.bg-neutral-800,
+.bg-neutral-800\/40,
+.bg-neutral-800\/50,
+.bg-neutral-800\/60 {
+  background-color: var(--color-surface-hover) !important;
+}
+
+.bg-neutral-800\/80,
+.bg-neutral-800\/90,
+.bg-neutral-700,
+.bg-neutral-700\/30,
+.bg-neutral-700\/40,
+.bg-neutral-700\/50,
+.bg-neutral-700\/60,
+.bg-neutral-700\/80,
+.bg-neutral-700\/90,
+.bg-neutral-600,
+.bg-neutral-600\/30,
+.bg-neutral-600\/40,
+.bg-neutral-600\/50,
+.bg-neutral-600\/60,
+.bg-neutral-600\/80,
+.bg-neutral-600\/90 {
+  background-color: var(--color-surface-hover) !important;
+}
+
+.border-neutral-800,
+.border-neutral-800\/30,
+.border-neutral-800\/50,
+.border-neutral-700,
+.border-neutral-700\/50,
+.border-neutral-700\/60,
+.border-neutral-700\/80,
+.border-neutral-600,
+.border-neutral-600\/50,
+.border-neutral-600\/60,
+.border-neutral-600\/80 {
+  border-color: var(--color-border) !important;
+}
+
+.border-neutral-700\/30,
+.border-neutral-600\/30,
+.border-neutral-500\/30 {
+  border-color: var(--color-border-subtle) !important;
+}
+
+.text-neutral-500,
+.text-neutral-400,
+.text-neutral-600,
+.text-neutral-700,
+.text-neutral-800 {
+  color: var(--color-text-muted) !important;
+}
+
+.text-neutral-300,
+.text-neutral-200 {
+  color: var(--color-text-secondary) !important;
+}
+
+.text-neutral-100,
+.text-white {
+  color: var(--color-text-primary) !important;
+}
+
+body {
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background: var(--color-app-bg);
+}
+
+/* Ambient accent light so the shell reads as layered depth rather than a flat
+   fill. Painted as a background-image over the bg colour, so it never blocks
+   clicks and is cheap (two static radial gradients). */
+#app-container {
+  background-image:
+    radial-gradient(
+      70rem 44rem at 6% -14%,
+      color-mix(in srgb, var(--accent-color) 13%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      58rem 38rem at 106% 2%,
+      color-mix(in srgb, var(--accent-color) 7%, transparent),
+      transparent 58%
+    );
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+[data-theme="light"] #app-container {
+  background-image:
+    radial-gradient(
+      70rem 44rem at 6% -14%,
+      color-mix(in srgb, var(--accent-color) 9%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      58rem 38rem at 106% 2%,
+      color-mix(in srgb, var(--accent-color) 5%, transparent),
+      transparent 58%
+    );
+}
+
+/* Opt-out switch (Settings → Appearance → Accent Gradient). When off, drop
+   the ambient wash, the gradient text fills, and the icon glow so the shell
+   falls back to a flat, accent-coloured look. */
+[data-accent-gradient="off"] #app-container {
+  background-image: none;
+}
+[data-accent-gradient="off"] .text-gradient-accent {
+  background-image: none;
+  color: var(--color-text-primary);
+}
+[data-accent-gradient="off"] .accent-glow-icon {
+  filter: none;
+}
+
+body {
+  margin: 0;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+}
+
+/* Keyboard focus stays visible on every interactive surface, including the
+   many hand-rolled buttons that do not opt into the ring utilities. */
+:where(
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  [role="button"],
+  [tabindex]:not([tabindex="-1"])
+):focus-visible {
+  outline: 2px solid rgba(var(--accent-color-rgb), 0.75);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--color-text-primary);
+}
+
+@theme {
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  --animate-dropdown-down: dropdown-down 0.2s ease-out;
+  --animate-slide-in-right: slide-in-right 0.3s ease-out;
+  --animate-shimmer: shimmer 1.5s infinite;
+  --animate-pulse-subtle: pulse-subtle 2s ease-in-out infinite;
+  --animate-pulse-slow: pulse-slow 3s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.25s ease-out forwards;
+  --animate-slide-up: slide-up 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-progress-shrink: progress-shrink linear forwards;
+  --animate-glow-pulse: glow-pulse 2s ease-in-out infinite;
+  --animate-panel-in: panel-in 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-pop-in: pop-in 0.24s cubic-bezier(0.34, 1.3, 0.64, 1) both;
+  --animate-row-in: row-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.997);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes row-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes dropdown-down {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slide-in-right {
+    from {
+      opacity: 0;
+      transform: translateX(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes pulse-subtle {
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  @keyframes pulse-slow {
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes progress-shrink {
+    from {
+      transform: scaleX(1);
+    }
+
+    to {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes glow-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 var(--accent-color-glow);
+    }
+
+    50% {
+      box-shadow: 0 0 16px 4px var(--accent-color-glow);
+    }
+  }
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-border);
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  cursor: pointer;
+  box-shadow: 0 2px 8px var(--accent-color-glow);
+  transition:
+    width 0.15s ease,
+    height 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  width: 18px;
+  height: 18px;
+  box-shadow: 0 3px 12px var(--accent-color-glow);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 8px var(--accent-color-glow);
+  transition:
+    width 0.15s ease,
+    height 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+input[type="range"]::-moz-range-thumb:hover {
+  width: 18px;
+  height: 18px;
+  box-shadow: 0 3px 12px var(--accent-color-glow);
+}
+
+input[type="range"]:disabled::-webkit-slider-thumb {
+  background: var(--color-border-strong);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+input[type="range"]:disabled::-moz-range-thumb {
+  background: var(--color-border-strong);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+@layer utilities {
+  .pressable {
+    transition:
+      color var(--motion-fast) var(--ease-standard),
+      background-color var(--motion-fast) var(--ease-standard),
+      border-color var(--motion-fast) var(--ease-standard),
+      box-shadow var(--motion-base) var(--ease-standard),
+      filter var(--motion-fast) var(--ease-standard),
+      transform var(--motion-fast) var(--ease-standard),
+      translate var(--motion-fast) var(--ease-standard);
+  }
+
+  .pressable:active:not(:disabled) {
+    transform: scale(0.97);
+    will-change: transform;
+  }
+
+  /* Opt-in hover lift for cards and other raised surfaces. */
+  .lift {
+    transition:
+      transform var(--motion-base) var(--ease-out-expo),
+      box-shadow var(--motion-base) var(--ease-out-expo),
+      border-color var(--motion-base) var(--ease-standard),
+      background-color var(--motion-base) var(--ease-standard);
+  }
+
+  @media (hover: hover) {
+    .lift:hover {
+      transform: translateY(-2px);
+      will-change: transform;
+    }
+  }
+
+  .lift:active {
+    transform: translateY(0);
+  }
+
+  /* Shimmering placeholder for loading content. */
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-surface-muted);
+    border-radius: var(--radius-md);
+  }
+
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.06) 45%,
+      rgba(255, 255, 255, 0.09) 50%,
+      rgba(255, 255, 255, 0.06) 55%,
+      transparent 100%
+    );
+    animation: shimmer 1.6s var(--ease-standard) infinite;
+  }
+
+  .glass {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: color-mix(in srgb, var(--color-surface) 80%, transparent);
+    border: 1px solid var(--color-border-subtle);
+  }
+
+  .liquid-glass {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0.02) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+      inset 0px 1px 1px rgba(255, 255, 255, 0.15),
+      0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+
+  .glass-panel-main {
+    backdrop-filter: blur(24px) saturate(1.2);
+    -webkit-backdrop-filter: blur(24px) saturate(1.2);
+    background: color-mix(in srgb, var(--color-app-bg) 72%, transparent);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-xl);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 12px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  .focus-glow:focus-within {
+    box-shadow:
+      0 0 0 2px var(--accent-color-ring),
+      0 0 16px var(--accent-color-glow);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lift:hover,
+  .lift:active {
+    transform: none;
+  }
+
+  .pressable:hover,
+  .pressable:active {
+    transform: none;
+    translate: none;
+  }
+
+  .skeleton::after {
+    display: none;
+  }
+}
+
+@keyframes profile-swap {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-profile-swap {
+  animation: profile-swap 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+:root,
+body {
+  view-transition-name: none;
+}
+
+.tab-transition-surface {
+  view-transition-name: tab-surface;
+  view-transition-class: tab-surface;
+  contain: paint;
+  isolation: isolate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-transition-surface {
+    view-transition-name: none;
+  }
+}
+
+::view-transition-group(tab-surface) {
+  animation: none;
+}
+
+::view-transition-old(tab-surface) {
+  animation: tab-fade-out var(--tab-transition-duration, 200ms)
+    var(--ease-out-expo) forwards;
+}
+
+::view-transition-new(tab-surface) {
+  animation: tab-fade-in var(--tab-transition-duration, 200ms)
+    var(--ease-out-expo) forwards;
+}
+
+@keyframes tab-fade-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.004);
+  }
+}
+
+@keyframes tab-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.998);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* `scrollbar-thin` and `styled-scrollbar` are used across the app; they were
+   previously undefined and rendered nothing. */
+.scrollbar-thin::-webkit-scrollbar,
+.styled-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb,
+.styled-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover,
+.styled-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+.scrollbar-thin,
+.styled-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+/* Compact type and stacking utilities ------------------------------------- */
+@utility text-3xs {
+  font-size: 0.625rem;
+  line-height: 0.875rem;
+}
+@utility text-gradient-accent {
+  background-image: linear-gradient(
+    120deg,
+    var(--accent-color-text) 0%,
+    var(--accent-color) 55%,
+    var(--accent-color-text) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility accent-glow-icon {
+  filter: drop-shadow(0 0 7px var(--accent-color-glow));
+  transition: filter var(--ui-transition-duration, 200ms) ease;
+}
+@utility text-2xs {
+  font-size: 0.6875rem;
+  line-height: 1rem;
+}
+@utility z-base {
+  z-index: var(--z-base);
+}
+@utility z-raised {
+  z-index: var(--z-raised);
+}
+@utility z-sticky {
+  z-index: var(--z-sticky);
+}
+@utility z-overlay {
+  z-index: var(--z-overlay);
+}
+@utility z-modal {
+  z-index: var(--z-modal);
+}
+@utility z-popover {
+  z-index: var(--z-popover);
+}
+@utility z-toast {
+  z-index: var(--z-toast);
+}
+@utility z-tooltip {
+  z-index: var(--z-tooltip);
+}
+@utility z-system {
+  z-index: var(--z-system);
+}
+
+@keyframes status-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(var(--status-color-rgb, 255, 255, 255), 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(var(--status-color-rgb, 255, 255, 255), 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(var(--status-color-rgb, 255, 255, 255), 0);
+  }
+}
+
+.status-dot-pulse {
+  animation: status-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.custom-dot-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  background: transparent;
+  height: 20px;
+}
+
+.custom-dot-slider:focus {
+  outline: none;
+}
+
+.custom-dot-slider::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 20px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+}
+
+.custom-dot-slider::-webkit-slider-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  cursor: pointer;
+  -webkit-appearance: none;
+  margin-top: 2px;
+  box-shadow: 0 0 10px rgba(var(--accent-color-rgb), 0.5);
+  transition: transform 0.1s;
+}
+
+.custom-dot-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Respect the OS-level motion preference for everything that does not opt
+   out explicitly. Spinners keep turning (at a calmer rate) because they
+   communicate state rather than decorate it. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-spin {
+    animation-duration: 1.2s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .animate-pulse,
+  .status-dot-pulse,
+  .animate-glow-pulse,
+  .animate-pulse-subtle,
+  .animate-pulse-slow,
+  .animate-shimmer {
+    animation: none !important;
+  }
+}
