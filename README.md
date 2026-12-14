@@ -101,7 +101,6 @@ Do not manually replace a damaged configuration with an empty file. Use the reco
 - `src/renderer/src/stores/nativeStore.ts`: Redux runtime state.
 - `src/renderer/src/features/`: Sentra's existing interface and integrated native workflows.
 - `assets/branding/`: versioned application icons; `assets/lists/`: catalog data.
-- `RoALT-1.0.0/` contains the user-provided reference for the latest feature pass. See the [RoALT 1.0.0 release notes](https://github.com/inspectsoftware/RoALT/releases/tag/v1.0.0).
 
 ## Release gates
 
