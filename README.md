@@ -105,5 +105,3 @@ Do not manually replace a damaged configuration with an empty file. Use the reco
 ## Release gates
 
 The CI workflow defines macOS ARM64/Intel and Windows x64 tests/builds; an unexecuted workflow is not Windows verification. Developer ID signing, notarization, Windows signing, and a Sentra-owned signed-updater feed are not configured. Never reuse RoALT's signing keys, release publisher, Discord identity, or donation links.
-
-The original `RoALT-main` snapshot had no standalone license file or Cargo license declaration. The migration document records where its adapted parser and fixtures came from. The newer `RoALT-1.0.0` reference carries the MIT license. Sentra uses [GPL-3.0](LICENSE).
